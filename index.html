@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1424">
+<title>蒼旗のリュカ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1><svg id="crest" viewBox="0 0 84 68" aria-hidden="true">
+    <defs>
+      <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff9d5"/><stop offset=".47" stop-color="#f6cc76"/><stop offset="1" stop-color="#a46b25"/></linearGradient>
+      <g id="wing" fill="url(#gold)" stroke="#71431d" stroke-width=".7">
+        <path d="M31 23 1 10Q4 22 20 26L10 25Q15 33 28 34L18 34Q24 41 34 40Z"/>
+        <path d="m32 25-21-8 20 11m1 4-15-4 15 7" stroke="#4c3928" fill="none"/>
+      </g>
+    </defs>
+    <use href="#wing"/><use href="#wing" transform="translate(84,0) scale(-1,1)"/>
+    <path fill="#0d3571" stroke="url(#gold)" stroke-width="3" d="M24 20 42 12 60 20 57 43 42 58 27 43Z"/>
+    <path fill="#2166ab" d="M28 23 42 17 42 53 31 42Z"/><path fill="#071b46" d="M42 17 56 23 53 42 42 53Z"/>
+    <path d="M42 1 47 9 44 12 44 21 55 19 57 25 46 25 46 41 42 51 38 41 38 25 27 25 29 19 40 21 40 12 37 9Z" fill="url(#gold)"/>
+    <path d="M42 25v21l-2-6V25Z" fill="#fff9cc"/><path d="m42 18 5 5-5 6-5-6Z" fill="#54dcff" stroke="#fbd484" stroke-width="1.5"/>
+  </svg>蒼旗のリュカ</h1>
+  <div id="chapter"></div>
+  <nav>
+    <button id="music" title="サウンド" aria-label="サウンド切替"></button>
+    <button id="speed" title="演出速度" aria-label="演出速度を切り替え"></button>
+    <button id="help" title="遊び方" aria-label="遊び方"></button>
+    <button id="menu" title="メニュー" aria-label="メニュー"></button>
+  </nav>
+</header>
+<div class="game">
+  <div class="left">
+    <section id="board" aria-label="戦術マップ" class="panel">
+      <canvas id="map" width="1500" height="1000" tabindex="0" aria-label="戦場。方向キーで移動、Zで決定、Xでキャンセル"></canvas>
+      <div class="corners"></div>
+      <div id="markers"></div>
+      <div id="command" hidden class="panel"></div>
+      <div id="banner" hidden></div>
+      <div id="duel" hidden></div>
+    </section>
+    <div id="bottom"><span id="hint"></span><span id="land"></span></div>
+  </div>
+  <aside>
+    <section id="mission" class="panel">
+      <div id="phase"></div>
+      <button id="objective" title="作戦と物語"></button>
+    </section>
+    <section id="unit" class="panel"></section>
+    <section id="party">
+      <div class="row label"><strong>自軍部隊</strong><i></i><span id="ready"></span></div>
+      <div id="roster"></div>
+    </section>
+    <div id="controls">
+      <button id="danger" aria-pressed="false"></button>
+      <button id="end" class="major"></button>
+    </div>
+  </aside>
+</div>
+</main>
+<dialog id="modal" class="panel"><div id="content"></div></dialog>
+<div id="notice" role="status" hidden></div>
+<audio id="theme" loop preload="none" src="assets/banner.mp3"></audio>
+<script src="rules.js"></script><script src="game.js"></script>
+</body>
+</html>
